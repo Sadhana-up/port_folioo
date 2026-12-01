@@ -4,6 +4,7 @@ import { projects, type Project, type ProjectLink } from '../data/projects'
 import { Lightbox } from './Lightbox'
 import { MediaFrame } from './MediaFrame'
 import { ArrowUpRight, GitHubIcon } from './Icons'
+import { Reveal } from './Reveal'
 
 const placeholderLabels = ['Role', 'Result']
 
@@ -138,13 +139,15 @@ export function ProjectsSection({ reduced }: { reduced: boolean }) {
     <section id="projects" className="section projects-section" aria-labelledby="projects-title">
       <div className="section-inner">
         <div className="section-head">
-          <p className="section-kicker">selected work</p>
-          <h2 className="section-title" id="projects-title">
-            Things I&apos;ve <span className="accent-blue">built</span>
-          </h2>
-          <p className="section-lede">
-            Three projects across AI products, local-first search, and OOP foundations.
-          </p>
+          <Reveal>
+            <p className="section-kicker">selected work</p>
+            <h2 className="section-title" id="projects-title">
+              Things I&apos;ve <span className="accent-blue">built</span>
+            </h2>
+            <p className="section-lede">
+              Three projects across AI products, local-first search, and OOP foundations.
+            </p>
+          </Reveal>
         </div>
 
         <div className="projects-grid">

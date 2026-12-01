@@ -7,6 +7,7 @@ import {
 } from 'framer-motion'
 import { useRef, type CSSProperties } from 'react'
 import type { StackCardData } from '../data/content'
+import { Reveal } from './Reveal'
 
 type StackedSectionProps = {
   id: string
@@ -156,11 +157,13 @@ export function StackedSection({
     <section id={id} className="section stacked-section" aria-labelledby={`${id}-title`}>
       <div className="section-inner">
         <div className="section-head stacked-head">
-          <p className="section-kicker">{kicker}</p>
-          <h2 className="section-title" id={`${id}-title`}>
-            {title} <span className={accentClass}>{accent}</span>
-          </h2>
-          <p className="section-lede">{lede}</p>
+          <Reveal>
+            <p className="section-kicker">{kicker}</p>
+            <h2 className="section-title" id={`${id}-title`}>
+              {title} <span className={accentClass}>{accent}</span>
+            </h2>
+            <p className="section-lede">{lede}</p>
+          </Reveal>
         </div>
         {reduced ? <StaticStack cards={cards} id={id} /> : <PinnedStack cards={cards} id={id} />}
       </div>

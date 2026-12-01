@@ -4,11 +4,17 @@ import { AboutPanel } from './components/AboutPanel'
 import { ContactSection } from './components/ContactSection'
 import { Hero } from './components/Hero'
 import { MoonIcon, SunIcon } from './components/Icons'
-import { ProjectsSection } from './components/ProjectsSection'
+import { ScrollProgress } from './components/ScrollProgress'
 import { SkillsSection } from './components/SkillsSection'
-import { StackedSection } from './components/StackedSection'
+import { TimelineSection } from './components/TimelineSection'
+import { about } from './data/content'
+import { SpotlightCard } from './components/SpotlightCard'
+import { Reveal, RevealGroup } from './components/Reveal'
 import { journeyCards } from './data/content'
 import { useActiveSection } from './hooks/useActiveSection'
+import { useSmoothScroll, scrollToId } from './hooks/useLenis'
+import { useNavShrink } from './hooks/useNavShrink'
+import { useGlare } from './hooks/useGlare'
 
 type Theme = 'light' | 'dark'
 
@@ -23,6 +29,17 @@ export default function App() {
   const [theme, setTheme] = useState<Theme>(getInitialTheme)
   const activeSection = useActiveSection(navSectionIds)
   const highlightedSection = aboutOpen ? null : activeSection
+  const navShrunk = useNavShrink()
+
+  // Lenis smooth scroll
+  useSmoothScroll(reduced)
+
+  // Glow parallax refs
+  const glowElementRefs = navSectionIds.map(
+    (id) => document.getElementById(id) as HTMLDivElement | null
+  ).filter(Boolean) as HTMLDivElement[]
+
+  useGlare(glowElementRefs, 0.3)
 
   useEffect(() => {
     const root = document.documentElement
@@ -51,29 +68,31 @@ export default function App() {
   const closeAbout = () => setAboutOpen(false)
   const toggleTheme = () => setTheme((current) => (current === 'dark' ? 'light' : 'dark'))
 
-  const scrollToId = (id: string) => {
+  const handleScrollTo = (id: string) => {
     setAboutOpen(false)
     document.body.style.overflow = ''
     requestAnimationFrame(() => {
-      document.getElementById(id)?.scrollIntoView({
-        behavior: reduced ? 'auto' : 'smooth',
-        block: 'start',
-      })
+      scrollToId(id, reduced)
     })
   }
 
   const handleAnchor = (id: string) => (event: MouseEvent<HTMLAnchorElement>) => {
     event.preventDefault()
-    scrollToId(id)
+    handleScrollTo(id)
   }
 
   return (
     <div className={`app${reduced ? ' reduce-motion' : ''}${aboutOpen ? ' panel-open' : ''}`}>
+      <ScrollProgress />
+
       <a className="skip-link" href="#content">
         Skip to content
       </a>
 
-      <nav className="site-nav" aria-label="Main navigation">
+      <nav
+        className={`site-nav${navShrunk ? ' site-nav--shrunk' : ''}`}
+        aria-label="Main navigation"
+      >
         <div className="nav-inner">
           <div className="nav-links">
             <motion.button
@@ -136,43 +155,117 @@ export default function App() {
       </nav>
 
       <main id="content" tabIndex={-1}>
-        <Hero reduced={reduced} />
+      <Hero reduced={reduced} />
+
+        <section id="about" className="section about-section">
+          <div className="section-inner">
+            <RevealGroup>
+              <Reveal delay={0.1}>
+                <p className="section-kicker">about</p>
+                <h2 className="section-title">
+                  About <span className="accent-coral">me</span>
+                </h2>
+              </Reveal>
+
+              <div className="about-bento">
+                <div className="about-text">
+                  <p>
+                    I'm <span className="accent-coral">Sadhana</span>, a third-year <span className="accent-coral">BSc Data Science</span> student at <span className="accent-coral">Kathmandu University</span> (<span className="accent-coral">2024</span>–<span className="accent-coral">2028</span>), based in <span className="accent-coral">Nepal</span>. I like <span className="accent-coral">mathematics</span>, <span className="accent-coral">statistics</span>, and <span className="accent-coral">AI</span> — and I build <span className="accent-coral">ML</span> products with them, from an <span className="accent-coral">AI</span> skincare advisor to private semantic search.
+                  </p>
+                </div>
+
+                <div className="about-stack">
+                  {about.facts.map((fact, _i) => (
+                    <SpotlightCard key={fact.label} className="surface-light">
+                      <div
+                        style={{
+                          display: 'flex',
+                          justifyContent: 'space-between',
+                          alignItems: 'center',
+                          padding: 12,
+                        }}
+                      >
+                        <span
+                          style={{
+                            fontFamily: '"DM Mono", monospace',
+                            fontSize: '0.85rem',
+                            letterSpacing: '0.1em',
+                            textTransform: 'uppercase',
+                            color: 'var(--muted)',
+                          }}
+                        >
+                          {fact.label}
+                        </span>
+                        <span
+                          style={{
+                            fontFamily: '"Bricolage Grotesque", system-ui, sans-serif',
+                            fontWeight: 600,
+                          }}
+                        >
+                          {fact.value}
+                        </span>
+                      </div>
+                    </SpotlightCard>
+                  ))}
+                </div>
+              </div>
+            </RevealGroup>
+          </div>
+        </section>
+
+        <div className="divider" />
 
         <div className="explore" id="explore">
-          <StackedSection
-            id="journey"
-            kicker="experience & education"
-            title="Career &"
-            accent="education"
-            accentClass="accent-coral"
-            lede="Where I study and what I build — the short version, with the tools involved."
-            cards={journeyCards}
-            reduced={reduced}
-          />
-
-          <ProjectsSection reduced={reduced} />
-
-          <SkillsSection reduced={reduced} />
+          <TimelineSection cards={journeyCards} reduced={reduced} />
+          <SkillsSection />
         </div>
 
         <ContactSection />
       </main>
 
+      <div className="grain-overlay" />
+
       <AboutPanel
         open={aboutOpen}
         reduced={reduced}
         onClose={closeAbout}
-        onExplore={() => scrollToId('journey')}
+        onExplore={() => handleScrollTo('journey')}
       />
 
-      <footer className="site-footer">
-        <button type="button" onClick={() => scrollToId('contact')}>
-          get in touch ↗
-        </button>
-        <span>© 2026 Sadhana Uprety · Data Science &amp; AI</span>
-        <a className="footer-top" href="#top" onClick={handleAnchor('top')}>
-          back to top ↑
-        </a>
+<footer className="site-footer">
+        <div className="footer-initials">
+          SD
+        </div>
+        <span>© 2026 Sadhana Uprety & Data Science & AI</span>
+        <div className="footer-links">
+          <a className="footer-top" href="#top" onClick={handleAnchor('top')}>
+            back to top ↑
+          </a>
+          <a
+            className="footer-top"
+            href="mailto:upretysadhana@gmail.com"
+            target="_blank"
+            rel="noreferrer"
+          >
+            email
+          </a>
+          <a
+            className="footer-top"
+            href="https://linkedin.com/in/sadhana-uprety"
+            target="_blank"
+            rel="noreferrer"
+          >
+            linkedin
+          </a>
+          <a
+            className="footer-top"
+            href="https://github.com/Sadhana-up"
+            target="_blank"
+            rel="noreferrer"
+          >
+            github
+          </a>
+        </div>
       </footer>
     </div>
   )
