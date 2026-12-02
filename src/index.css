@@ -760,66 +760,6 @@ a {
   mask-image: radial-gradient(ellipse at center, #000 15%, transparent 78%);
 }
 
-.shapes {
-  position: absolute;
-  inset: 0;
-  z-index: 1;
-  pointer-events: none;
-}
-
-.shape-drag {
-  position: absolute;
-  cursor: grab;
-  pointer-events: auto;
-  touch-action: none;
-  will-change: transform;
-}
-
-.shape-drag:active {
-  cursor: grabbing;
-}
-
-@media (hover: none), (max-width: 700px) {
-  .shape-drag {
-    pointer-events: none;
-  }
-}
-
-.shape {
-  display: block;
-  width: 100%;
-  height: 100%;
-  box-sizing: border-box;
-  pointer-events: none;
-  will-change: transform;
-}
-
-.shape--circle {
-  border-radius: 50%;
-}
-
-.shape--ring {
-  border: 12px solid transparent;
-  border-radius: 50%;
-  background: transparent;
-}
-
-.shape--pill {
-  border-radius: 999px;
-}
-
-.shape--blob {
-  border-radius: 58% 42% 35% 65% / 45% 55% 45% 55%;
-}
-
-.shape--star {
-  clip-path: polygon(50% 0%, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%);
-}
-
-.shape--cross {
-  clip-path: polygon(40% 0, 60% 0, 60% 40%, 100% 40%, 100% 60%, 60% 60%, 60% 100%, 40% 100%, 40% 60%, 0 60%, 0 40%, 40% 40%);
-}
-
 .hero {
   position: relative;
   z-index: 2;
@@ -834,7 +774,6 @@ a {
 
 .name,
 .hero-actions,
-.hero-reset,
 .hero-cta {
   pointer-events: auto;
 }
@@ -858,22 +797,6 @@ a {
   background: var(--coral);
 }
 
-.letter-drag,
-.letter-float {
-  display: inline-block;
-  will-change: transform;
-}
-
-.letter-drag {
-  cursor: grab;
-  touch-action: none;
-  user-select: none;
-}
-
-.letter-drag:active {
-  cursor: grabbing;
-}
-
 .name {
   display: flex;
   flex-direction: column;
@@ -889,32 +812,6 @@ a {
 .name-line {
   display: flex;
   justify-content: center;
-}
-
-.letter {
-  display: inline-block;
-  color: var(--ink);
-  cursor: default;
-  transition: color 0.25s ease;
-}
-
-.letter:hover {
-  color: var(--letter-color);
-}
-
-.letter-inner {
-  display: inline-block;
-  animation: bob 4.2s ease-in-out infinite;
-}
-
-@keyframes bob {
-  0%,
-  100% {
-    transform: translateY(0);
-  }
-  50% {
-    transform: translateY(-7px);
-  }
 }
 
 .squiggle {
@@ -985,34 +882,6 @@ a {
     background: var(--ink);
     color: var(--cream);
   }
-}
-
-.hero-reset {
-  position: relative;
-  z-index: 3;
-  margin-top: 20px;
-  padding: 4px 0;
-  border: 0;
-  border-bottom: 1px solid currentColor;
-  background: none;
-  color: var(--muted);
-  font-family: 'DM Mono', monospace;
-  font-size: 10px;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  cursor: pointer;
-  transition: color 0.3s ease;
-}
-
-.hero-reset:hover,
-.hero-reset:focus-visible {
-  color: var(--ink);
-}
-
-.hero-reset span {
-  display: inline-block;
-  margin-left: 4px;
-  color: var(--coral);
 }
 
 .scroll-hint {
@@ -2546,14 +2415,9 @@ a {
   color: var(--ink);
 }
 
-.reduce-motion .letter-inner {
-  animation: none;
-}
-
 .reduce-motion .nav-link::after,
 .reduce-motion .theme-toggle,
 .reduce-motion .explore-index a,
-.reduce-motion .hero-reset,
 .reduce-motion .scroll-hint,
 .reduce-motion .panel-close,
 .reduce-motion .contact-row,
@@ -2561,11 +2425,6 @@ a {
 .reduce-motion .panel-next,
 .reduce-motion .site-footer button {
   transition: none;
-}
-
-.reduce-motion .shape-drag,
-.reduce-motion .letter-drag {
-  cursor: default;
 }
 
 .reduce-motion .project-card,
@@ -2771,10 +2630,6 @@ a {
     scroll-behavior: auto;
   }
 
-  .letter-inner {
-    animation: none;
-  }
-
   .media-skeleton,
   .lightbox-skeleton,
   .about-photo-skeleton {
@@ -2882,18 +2737,6 @@ a {
   .hero-cta {
     padding: 10px 14px;
     font-size: 0.87rem;
-  }
-
-  .hero-reset {
-    margin-top: 18px;
-    font-size: 9px;
-  }
-
-  .hero .shapes .shape-drag:nth-child(6),
-  .hero .shapes .shape-drag:nth-child(9),
-  .hero-section .shapes .shape-drag:nth-child(6),
-  .hero-section .shapes .shape-drag:nth-child(9) {
-    display: none;
   }
 
   .section {
