@@ -137,7 +137,7 @@ export default function App() {
         <div className="divider" />
 
         <div className="explore" id="explore">
-          <TimelineSection cards={journeyCards} reduced={reduced} />
+          <TimelineSection cards={journeyCards} />
           <SkillsSection />
         </div>
 
