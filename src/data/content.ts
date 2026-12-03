@@ -1,5 +1,7 @@
 export type StackCardData = {
   eyebrow: string
+  range: string
+  label: string
   title: string
   subtitle: string
   color: string
@@ -21,7 +23,9 @@ export type ContactLink = {
 
 export const journeyCards: StackCardData[] = [
   {
-    eyebrow: '2024–2028 · Education',
+    eyebrow: '2024 – 2028 · Education',
+    range: '2024 – 2028',
+    label: 'Education',
     title: 'BSc Data Science',
     subtitle: 'Kathmandu University',
     color: 'var(--coral)',
@@ -32,7 +36,9 @@ export const journeyCards: StackCardData[] = [
     ],
   },
   {
-    eyebrow: 'June — ongoing · Experience',
+    eyebrow: 'Jun 2026 – Present · Experience',
+    range: 'Jun 2026 – Present',
+    label: 'Experience',
     title: 'AI Developer',
     subtitle: 'Lucent AI Nepal',
     color: 'var(--blue)',
