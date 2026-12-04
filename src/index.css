@@ -1279,17 +1279,17 @@ a {
   display: flex;
   align-items: center;
   gap: 10px;
-  margin: 0 0 18px;
+  margin: 0 0 20px;
   font-family: 'DM Mono', monospace;
-  font-size: 12px;
-  letter-spacing: 0.16em;
+  font-size: 11.5px;
+  letter-spacing: 0.18em;
   text-transform: uppercase;
   color: var(--muted);
 }
 
 .eyebrow-dot {
-  width: 8px;
-  height: 8px;
+  width: 6px;
+  height: 6px;
   border-radius: 50%;
   background: var(--coral);
 }
@@ -1298,11 +1298,14 @@ a {
   display: flex;
   flex-direction: column;
   align-items: center;
+  gap: 0.02em;
   margin: 0;
-  font-size: clamp(3.5rem, 12.5vw, 10rem);
-  font-weight: 800;
-  line-height: 0.92;
-  letter-spacing: -0.06em;
+  font-size: clamp(3.4rem, 11.8vw, 9.5rem);
+  font-weight: 700;
+  line-height: 0.96;
+  letter-spacing: -0.04em;
+  font-kerning: normal;
+  font-optical-sizing: auto;
   white-space: nowrap;
 }
 
@@ -1311,21 +1314,50 @@ a {
   justify-content: center;
 }
 
+.name-letter {
+  display: inline-block;
+  transform-origin: 50% 100%;
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), color 0.25s ease;
+}
+
+.name-letter:hover {
+  transform: translateY(-0.12em) rotate(-4deg) scale(1.08);
+}
+
+.name-letter:nth-child(4n + 1):hover {
+  color: var(--coral);
+}
+
+.name-letter:nth-child(4n + 2):hover {
+  color: var(--yellow);
+}
+
+.name-letter:nth-child(4n + 3):hover {
+  color: var(--mint);
+}
+
+.name-letter:nth-child(4n):hover {
+  color: var(--blue);
+}
+
 .squiggle {
-  width: clamp(220px, 42vw, 560px);
-  height: 28px;
-  margin-top: 2px;
+  width: clamp(200px, 36vw, 460px);
+  height: 20px;
+  margin-top: 10px;
   overflow: visible;
 }
 
 .hero-tagline {
-  max-width: 44ch;
-  margin: 18px 0 0;
+  max-width: 42ch;
+  margin: 22px 0 0;
   padding: 0 8px;
   text-align: center;
-  font-size: clamp(0.98rem, 1.7vw, 1.12rem);
-  line-height: 1.6;
-  color: var(--muted);
+  font-size: clamp(1rem, 1.55vw, 1.16rem);
+  font-weight: 450;
+  line-height: 1.65;
+  letter-spacing: -0.01em;
+  color: var(--body-text);
+  opacity: 0.88;
   text-wrap: balance;
 }
 
@@ -1381,31 +1413,64 @@ a {
   }
 }
 
+@keyframes scroll-nudge {
+  0%,
+  100% {
+    transform: translateY(0);
+    opacity: 0.72;
+  }
+  50% {
+    transform: translateY(4px);
+    opacity: 1;
+  }
+}
+
 .scroll-hint {
   position: absolute;
   left: 50%;
-  bottom: 22px;
+  bottom: 26px;
   z-index: 3;
   transform: translateX(-50%);
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 4px;
+  border: 0;
+  background: transparent;
   font-family: 'DM Mono', monospace;
-  font-size: 11px;
-  letter-spacing: 0.14em;
+  font-size: 10.5px;
+  letter-spacing: 0.18em;
   text-transform: uppercase;
   color: var(--muted);
-  padding: 8px 12px;
-  border: 0;
-  border-radius: 999px;
-  background: var(--scroll-hint-bg);
   text-decoration: none;
-  backdrop-filter: blur(4px);
   cursor: pointer;
-  transition: color 0.3s ease, background 0.3s ease;
+  transition: color 0.3s ease;
+}
+
+.scroll-hint-arrow {
+  flex-shrink: 0;
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .scroll-hint-arrow {
+    animation: scroll-nudge 2.4s cubic-bezier(0.45, 0, 0.55, 1) infinite;
+  }
+}
+
+.reduce-motion .scroll-hint-arrow {
+  animation: none;
 }
 
 .scroll-hint:hover,
 .scroll-hint:focus-visible {
   color: var(--ink);
-  background: var(--paper);
+}
+
+.scroll-hint:hover .scroll-hint-arrow,
+.scroll-hint:focus-visible .scroll-hint-arrow {
+  transform: translateY(3px);
+  animation: none;
 }
 
 .section {
@@ -3293,6 +3358,10 @@ a {
     display: none;
   }
 
+  .name-letter {
+    transition: none;
+  }
+
   .timeline-card:hover,
   .timeline-entry.is-active .timeline-dot,
   .contact-row-item:hover .panel-arrow,
@@ -3379,19 +3448,26 @@ a {
   .theme-toggle {
     width: 28px;
     height: 28px;
+    margin-left: 2px;
+  }
+
+  .theme-toggle::before {
+    left: -9px;
   }
 
   .name {
-    font-size: clamp(3.6rem, 19vw, 8rem);
+    font-size: clamp(3.3rem, 17.5vw, 7.2rem);
   }
 
   .squiggle {
-    width: 72vw;
+    width: min(64vw, 280px);
+    height: 16px;
+    margin-top: 8px;
   }
 
   .hero-tagline {
-    margin-top: 16px;
-    font-size: 0.96rem;
+    margin-top: 18px;
+    font-size: 0.98rem;
   }
 
   .hero-actions {
