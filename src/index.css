@@ -181,6 +181,10 @@
 }
 
 /* ── About layout ──────────────────────────────────────────────── */
+.about-section {
+  padding-bottom: clamp(32px, 5vw, 56px);
+}
+
 .about-inner {
   max-width: 1100px;
 }
@@ -605,6 +609,14 @@
 /* ── Timeline section ────────────────────────────────────────────── */
 .timeline-inner {
   max-width: 1100px;
+}
+
+.timeline-section {
+  padding-top: clamp(32px, 5vw, 56px);
+}
+
+.timeline-head {
+  margin-bottom: clamp(28px, 5vw, 52px);
 }
 
 .timeline-entries {
