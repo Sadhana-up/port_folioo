@@ -1,5 +1,5 @@
-import { motion, useReducedMotion } from 'framer-motion'
-import { useEffect, useState, type MouseEvent } from 'react'
+import { useReducedMotion } from 'framer-motion'
+import { useEffect, useRef, useState, type MouseEvent } from 'react'
 import { AboutSection } from './components/AboutSection'
 import { ContactSection } from './components/ContactSection'
 import { Hero } from './components/Hero'
@@ -9,9 +9,10 @@ import { SkillsSection } from './components/SkillsSection'
 import { TimelineSection } from './components/TimelineSection'
 import { journeyCards } from './data/content'
 import { useActiveSection } from './hooks/useActiveSection'
-import { useSmoothScroll, scrollToId } from './hooks/useLenis'
+import { scrollToId } from './hooks/useLenis'
 import { useNavShrink } from './hooks/useNavShrink'
 import { useGlare } from './hooks/useGlare'
+import { ScrambleText, useMagnetic } from './hooks/useTextMotion'
 
 type Theme = 'light' | 'dark'
 
@@ -26,9 +27,9 @@ export default function App() {
   const activeSection = useActiveSection(navSectionIds)
   const highlightedSection = activeSection
   const navShrunk = useNavShrink()
+  const themeToggleRef = useRef<HTMLButtonElement>(null)
 
-  // Lenis smooth scroll
-  useSmoothScroll(reduced)
+  useMagnetic(themeToggleRef, { disabled: reduced })
 
   // Glow parallax refs
   const glowElementRefs = navSectionIds.map(
@@ -80,7 +81,7 @@ export default function App() {
               aria-current={highlightedSection === 'about' ? 'location' : undefined}
               onClick={handleAnchor('about')}
             >
-              About
+              <ScrambleText text="About" />
             </a>
             <a
               className={`nav-link nav-link--experience${highlightedSection === 'journey' ? ' is-active' : ''}`}
@@ -88,7 +89,7 @@ export default function App() {
               aria-current={highlightedSection === 'journey' ? 'location' : undefined}
               onClick={handleAnchor('journey')}
             >
-              Experience
+              <ScrambleText text="Experience" />
             </a>
             <a
               className={`nav-link${highlightedSection === 'projects' ? ' is-active' : ''}`}
@@ -96,7 +97,7 @@ export default function App() {
               aria-current={highlightedSection === 'projects' ? 'location' : undefined}
               onClick={handleAnchor('projects')}
             >
-              Projects
+              <ScrambleText text="Projects" />
             </a>
             <a
               className={`nav-link${highlightedSection === 'skills' ? ' is-active' : ''}`}
@@ -104,7 +105,7 @@ export default function App() {
               aria-current={highlightedSection === 'skills' ? 'location' : undefined}
               onClick={handleAnchor('skills')}
             >
-              Skills
+              <ScrambleText text="Skills" />
             </a>
             <a
               className={`nav-link${highlightedSection === 'contact' ? ' is-active' : ''}`}
@@ -112,19 +113,18 @@ export default function App() {
               aria-current={highlightedSection === 'contact' ? 'location' : undefined}
               onClick={handleAnchor('contact')}
             >
-              Contact
+              <ScrambleText text="Contact" />
             </a>
-            <motion.button
+            <button
+              ref={themeToggleRef}
               className="theme-toggle"
               type="button"
               onClick={toggleTheme}
               aria-label={theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}
               title={theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}
-              whileHover={reduced ? undefined : { y: -2 }}
-              whileTap={{ scale: 0.96 }}
             >
               {theme === 'dark' ? <SunIcon /> : <MoonIcon />}
-            </motion.button>
+            </button>
           </div>
         </div>
       </nav>
