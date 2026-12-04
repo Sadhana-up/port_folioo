@@ -1133,7 +1133,7 @@ a {
 .nav-inner {
   display: flex;
   align-items: center;
-  max-width: 1080px;
+  max-width: 1100px;
   height: 64px;
   margin: 0 auto;
   padding: 0 20px;
@@ -1142,13 +1142,13 @@ a {
 .nav-links {
   display: flex;
   align-items: center;
-  gap: clamp(16px, 2.6vw, 30px);
+  gap: clamp(18px, 2.8vw, 34px);
   margin-left: auto;
 }
 
 .nav-link {
   position: relative;
-  padding: 4px 0;
+  padding: 6px 2px;
   border: 0;
   background: none;
   color: var(--muted);
@@ -1163,21 +1163,26 @@ a {
 
 .nav-link::after {
   position: absolute;
-  right: 0;
-  bottom: 0;
-  left: 0;
-  height: 1px;
+  right: 2px;
+  bottom: 1px;
+  left: 2px;
+  height: 1.5px;
+  border-radius: 1px;
   background: currentColor;
   content: '';
   transform: scaleX(0);
   transform-origin: right;
-  transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+  transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.3s ease;
 }
 
 .nav-link:hover,
 .nav-link:focus-visible,
 .nav-link.is-active {
   color: var(--ink);
+}
+
+.nav-link.is-active::after {
+  background: var(--coral);
 }
 
 .nav-link:hover::after,
@@ -1194,29 +1199,43 @@ a {
 }
 
 .theme-toggle {
+  position: relative;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 32px;
-  height: 32px;
+  width: 30px;
+  height: 30px;
+  margin-left: 4px;
   padding: 0;
-  border: 1.5px solid var(--line-strong);
+  border: 1px solid var(--line);
   border-radius: 999px;
-  background: var(--paper);
-  color: var(--ink);
+  background: transparent;
+  color: var(--muted);
   cursor: pointer;
-  transition: border-color 0.3s ease, background 0.3s ease, color 0.3s ease;
+  transition: border-color 0.3s ease, background-color 0.3s ease, color 0.3s ease,
+    transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.theme-toggle::before {
+  position: absolute;
+  left: calc(clamp(18px, 2.8vw, 34px) * -0.5 - 2px);
+  width: 1px;
+  height: 14px;
+  background: var(--line);
+  content: '';
+  pointer-events: none;
 }
 
 .theme-toggle:hover,
 .theme-toggle:focus-visible {
-  border-color: var(--ink);
-  color: var(--coral);
+  border-color: var(--line-strong);
+  background: var(--paper);
+  color: var(--ink);
 }
 
 .theme-toggle svg {
-  width: 16px;
-  height: 16px;
+  width: 15px;
+  height: 15px;
 }
 
 .hero-section {
