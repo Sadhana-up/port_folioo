@@ -1,5 +1,7 @@
-import { motion, useReducedMotion } from 'framer-motion'
+import { useRef } from 'react'
+import { motion, useReducedMotion, useScroll, useTransform } from 'framer-motion'
 import { ArrowUpRight, DownloadIcon } from './Icons'
+import { scrollToId } from '../hooks/useLenis'
 
 const nameParts = ['Sadhana', 'Uprety']
 const name = nameParts.join(' ')
@@ -7,12 +9,23 @@ const name = nameParts.join(' ')
 export function Hero({ reduced: reducedProp }: { reduced?: boolean }) {
   const prefersReduced = useReducedMotion() ?? false
   const reduced = reducedProp ?? prefersReduced
+  const sectionRef = useRef<HTMLElement>(null)
+
+  const { scrollYProgress } = useScroll({
+    target: sectionRef,
+    offset: ['start start', 'end start'],
+  })
+  const heroY = useTransform(scrollYProgress, [0, 1], [0, -40])
+  const heroOpacity = useTransform(scrollYProgress, [0, 0.85], [1, 0])
 
   return (
-    <section className="hero-section" id="top" aria-label="Introduction">
+    <section ref={sectionRef} className="hero-section" id="top" aria-label="Introduction">
       <div className="grid-overlay" aria-hidden="true" />
 
-      <div className="hero">
+      <motion.div
+        className="hero"
+        style={reduced ? undefined : { y: heroY, opacity: heroOpacity }}
+      >
         <motion.p
           className="eyebrow"
           initial={reduced ? false : { opacity: 0, y: 12 }}
@@ -91,9 +104,16 @@ export function Hero({ reduced: reducedProp }: { reduced?: boolean }) {
             <span className="sr-only"> (placeholder PDF)</span>
           </a>
         </motion.div>
-      </div>
+      </motion.div>
 
-      <a className="scroll-hint" href="#journey">
+      <a
+        className="scroll-hint"
+        href="#about"
+        onClick={(e) => {
+          e.preventDefault()
+          scrollToId('about', reduced)
+        }}
+      >
         scroll to explore ↓
       </a>
     </section>
