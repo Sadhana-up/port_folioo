@@ -1,4 +1,7 @@
+import { useEffect, useRef, useState } from 'react'
+import { motion, useReducedMotion } from 'framer-motion'
 import { Reveal } from './Reveal'
+import { ScrambleText, ScrollFillText, WordReveal } from '../hooks/useTextMotion'
 
 function DataScienceArt() {
   return (
@@ -137,34 +140,76 @@ const roles = [
 ]
 
 export function AboutSection() {
+  const reduced = useReducedMotion() ?? false
+  const cardsRef = useRef<HTMLDivElement>(null)
+  const [rolesVisible, setRolesVisible] = useState(reduced)
+
+  useEffect(() => {
+    if (reduced) {
+      setRolesVisible(true)
+      return
+    }
+
+    const el = cardsRef.current
+    if (!el || !('IntersectionObserver' in window)) {
+      setRolesVisible(true)
+      return
+    }
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((entry) => entry.isIntersecting)) {
+          setRolesVisible(true)
+          observer.disconnect()
+        }
+      },
+      { threshold: 0.2 },
+    )
+    observer.observe(el)
+
+    return () => observer.disconnect()
+  }, [reduced])
+
   return (
     <section id="about" className="section about-section">
       <div className="section-inner about-inner">
-        <Reveal delay={0.05}>
-          <p className="about-label">Introduction</p>
-          <h2 className="section-title about-title">
-            Overview<span className="accent-coral">.</span>
-          </h2>
-        </Reveal>
+        <p className="about-label">
+          <ScrambleText text="Introduction" triggerOnView />
+        </p>
 
-        <Reveal delay={0.15}>
-          <p className="about-text">
-            I'm a developer who turns data and ideas into working products. I work across Python and
-            the modern web stack, and I enjoy the full path from a raw dataset to a model to a
-            clean, scalable interface. I learn fast, communicate clearly, and care about solutions
-            that are efficient and solve real problems. Let's work together to bring your ideas to
-            life.
-          </p>
-        </Reveal>
+        <WordReveal
+          className="section-title about-title"
+          segments={[{ text: 'Overview', suffix: <span className="accent-coral">.</span> }]}
+        />
 
-        <div className="about-cards">
+        <ScrollFillText
+          className="about-text"
+          text="I'm a developer who turns data and ideas into working products. I work across Python and the modern web stack, and I enjoy the full path from a raw dataset to a model to a clean, scalable interface. I learn fast, communicate clearly, and care about solutions that are efficient and solve real problems. Let's work together to bring your ideas to life."
+        />
+
+        <div ref={cardsRef} className="about-cards">
           {roles.map(({ title, Art }, index) => (
             <Reveal key={title} delay={0.2 + index * 0.08} className="about-card-wrap">
               <article className="about-card">
                 <span className="about-card-icon">
                   <Art />
                 </span>
-                <h3 className="about-card-title">{title}</h3>
+                {reduced ? (
+                  <h3 className="about-card-title">{title}</h3>
+                ) : (
+                  <motion.h3
+                    className="about-card-title"
+                    initial={{ opacity: 0, y: 12 }}
+                    animate={rolesVisible ? { opacity: 1, y: 0 } : { opacity: 0, y: 12 }}
+                    transition={{
+                      duration: 0.45,
+                      delay: index * 0.1,
+                      ease: [0.2, 0.7, 0.2, 1],
+                    }}
+                  >
+                    {title}
+                  </motion.h3>
+                )}
               </article>
             </Reveal>
           ))}
