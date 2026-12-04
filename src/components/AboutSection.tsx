@@ -180,7 +180,6 @@ export function AboutSection() {
 
         <h2 className="section-title about-title">
           <WordReveal text="Overview" />
-          <WordReveal className="accent-coral period-reveal" text="." />
         </h2>
 
         <p className="about-text">

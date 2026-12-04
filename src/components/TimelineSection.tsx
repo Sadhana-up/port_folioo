@@ -9,6 +9,8 @@ import {
   type MotionValue,
 } from 'framer-motion'
 import type { StackCardData } from '../data/content'
+import { ScrambleText } from '../hooks/useTextMotion'
+import WordReveal from './WordReveal'
 
 type TimelineSectionProps = {
   cards: StackCardData[]
@@ -148,9 +150,18 @@ export function TimelineSection({ cards }: TimelineSectionProps) {
         ref={sectionRef}
         id="journey"
         className="section timeline-section"
-        aria-label="Experience and education"
+        aria-labelledby="experience-title"
       >
         <div className="section-inner timeline-inner">
+          <div className="timeline-head">
+            <p className="section-kicker">
+              <ScrambleText text="journey" triggerOnView />
+            </p>
+            <h2 className="section-title" id="experience-title">
+              <WordReveal text="Experience" />
+            </h2>
+          </div>
+
           <div className="timeline-entries">
             {cards.map((card, index) => (
               <TimelineEntry

@@ -16,7 +16,7 @@ import { ScrambleText, useMagnetic } from './hooks/useTextMotion'
 
 type Theme = 'light' | 'dark'
 
-const navSectionIds = ['about', 'journey', 'projects', 'skills', 'contact']
+const navSectionIds = ['about', 'journey', 'skills', 'contact']
 
 const getInitialTheme = (): Theme =>
   document.documentElement.dataset.theme === 'dark' ? 'dark' : 'light'
@@ -92,14 +92,6 @@ export default function App() {
               <ScrambleText text="Experience" />
             </a>
             <a
-              className={`nav-link${highlightedSection === 'projects' ? ' is-active' : ''}`}
-              href="#projects"
-              aria-current={highlightedSection === 'projects' ? 'location' : undefined}
-              onClick={handleAnchor('projects')}
-            >
-              <ScrambleText text="Projects" />
-            </a>
-            <a
               className={`nav-link${highlightedSection === 'skills' ? ' is-active' : ''}`}
               href="#skills"
               aria-current={highlightedSection === 'skills' ? 'location' : undefined}
@@ -147,9 +139,6 @@ export default function App() {
       <div className="grain-overlay" />
 
       <footer className="site-footer">
-        <div className="footer-initials">
-          SD
-        </div>
         <span>© 2026 Sadhana Uprety & Data Science & AI</span>
         <div className="footer-links">
           <a className="footer-top" href="#top" onClick={handleAnchor('top')}>
