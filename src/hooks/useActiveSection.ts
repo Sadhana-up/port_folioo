@@ -7,8 +7,8 @@ export function useActiveSection(ids: string[]) {
   useEffect(() => {
     if (typeof IntersectionObserver === 'undefined') return
 
-    const elements = key
-      .split('|')
+    const observedIds = ['top', ...key.split('|')]
+    const elements = observedIds
       .map((id) => document.getElementById(id))
       .filter((element): element is HTMLElement => Boolean(element))
 
@@ -17,10 +17,27 @@ export function useActiveSection(ids: string[]) {
     const observer = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
-          if (entry.isIntersecting) setActive(entry.target.id)
+          if (!entry.isIntersecting) return
+          const id = entry.target.id
+          if (id === 'top') {
+            setActive(null)
+            if (window.location.hash) {
+              window.history.replaceState(
+                null,
+                '',
+                window.location.pathname + window.location.search,
+              )
+            }
+          } else {
+            setActive(id)
+            const nextHash = `#${id}`
+            if (window.location.hash !== nextHash) {
+              window.history.replaceState(null, '', nextHash)
+            }
+          }
         })
       },
-      { rootMargin: '-42% 0px -52% 0px', threshold: 0 },
+      { rootMargin: '-40% 0px -55% 0px', threshold: 0 },
     )
 
     elements.forEach((element) => observer.observe(element))
