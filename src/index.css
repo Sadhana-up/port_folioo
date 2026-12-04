@@ -993,8 +993,6 @@
 
 html {
   position: relative;
-  scroll-behavior: smooth;
-  scroll-padding-top: 80px;
   scrollbar-gutter: stable;
 }
 
@@ -1019,16 +1017,6 @@ body {
   body {
     transition: none;
   }
-}
-
-#top,
-#content,
-#explore,
-#journey,
-#projects,
-#skills,
-#contact {
-  scroll-margin-top: 84px;
 }
 
 #content:focus {
@@ -1592,6 +1580,10 @@ a {
 .section-title .accent-yellow { color: var(--yellow); }
 .section-title .accent-mint { color: var(--mint); }
 .section-title .accent-lilac { color: var(--lilac); }
+
+.section-title .period-reveal {
+  margin-left: -0.25em;
+}
 
 .section-lede {
   max-width: 60ch;

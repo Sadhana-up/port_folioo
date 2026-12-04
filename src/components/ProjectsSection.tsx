@@ -1,10 +1,11 @@
-import { motion } from 'framer-motion'
 import { useCallback, useState } from 'react'
 import { projects, type Project, type ProjectLink } from '../data/projects'
 import { Lightbox } from './Lightbox'
 import { MediaFrame } from './MediaFrame'
 import { ArrowUpRight, GitHubIcon } from './Icons'
+import FadeUp from './FadeUp'
 import { Reveal } from './Reveal'
+import WordReveal from './WordReveal'
 
 const placeholderLabels = ['Role', 'Result']
 
@@ -47,14 +48,12 @@ function ProjectCard({
   onOpen: () => void
 }) {
   return (
-    <motion.article
+    <FadeUp
+      as="article"
       id={`project-${project.slug}`}
       className={`project-card project-card--${project.layout} project-card--${project.accent}`}
       aria-labelledby={`${project.slug}-title`}
-      initial={reduced ? false : { opacity: 0, y: 28 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, amount: 0.12 }}
-      transition={{ duration: reduced ? 0.01 : 0.65, ease: [0.22, 1, 0.36, 1] }}
+      delay={index * 0.1}
     >
       <div className="project-media">
         <MediaFrame project={project} shot={project.image} reduced={reduced} onOpen={onOpen} />
@@ -123,7 +122,7 @@ function ProjectCard({
           ))}
         </div>
       </div>
-    </motion.article>
+    </FadeUp>
   )
 }
 
@@ -142,7 +141,8 @@ export function ProjectsSection({ reduced }: { reduced: boolean }) {
           <Reveal>
             <p className="section-kicker">selected work</p>
             <h2 className="section-title" id="projects-title">
-              Things I&apos;ve <span className="accent-blue">built</span>
+              <WordReveal text="Things I've" />
+              <WordReveal className="accent-blue" text="built" />
             </h2>
             <p className="section-lede">
               Three projects across AI products, local-first search, and OOP foundations.

@@ -2,7 +2,9 @@ import { useEffect, useRef, useState } from 'react'
 import { useReducedMotion } from 'framer-motion'
 import { contactLinks, type ContactLink } from '../data/content'
 import { ArrowUpRight, GitHubIcon, LinkedInIcon, MailIcon } from './Icons'
-import { ScrambleText, useMagnetic, WordReveal } from '../hooks/useTextMotion'
+import { ScrambleText, useMagnetic } from '../hooks/useTextMotion'
+import FadeUp from './FadeUp'
+import WordReveal from './WordReveal'
 
 const contactIcons = {
   Email: MailIcon,
@@ -164,17 +166,15 @@ export function ContactSection() {
       </div>
 
       <div className="section-inner">
-        <div className="contact-card">
+        <FadeUp className="contact-card">
           <div className="contact-copy">
             <p className="section-kicker contact-kicker">
               <ScrambleText text="contact" triggerOnView />
             </p>
 
-            <WordReveal
-              className="section-title contact-statement"
-              id="contact-title"
-              segments={[{ text: "Let's build something together" }]}
-            />
+            <h2 className="section-title contact-statement" id="contact-title">
+              <WordReveal text="Let's build something together" />
+            </h2>
 
             <p className="contact-closing">
               Based in Nepal — open to remote work and thoughtful projects.
@@ -207,7 +207,7 @@ export function ContactSection() {
               ))}
             </ul>
           </div>
-        </div>
+        </FadeUp>
       </div>
     </section>
   )

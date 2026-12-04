@@ -1,7 +1,8 @@
 import { useEffect, useRef, useState } from 'react'
 import { motion, useReducedMotion } from 'framer-motion'
-import { Reveal } from './Reveal'
-import { ScrambleText, ScrollFillText, WordReveal } from '../hooks/useTextMotion'
+import FadeUp from './FadeUp'
+import WordReveal from './WordReveal'
+import { ScrambleText } from '../hooks/useTextMotion'
 
 function DataScienceArt() {
   return (
@@ -177,19 +178,21 @@ export function AboutSection() {
           <ScrambleText text="Introduction" triggerOnView />
         </p>
 
-        <WordReveal
-          className="section-title about-title"
-          segments={[{ text: 'Overview', suffix: <span className="accent-coral">.</span> }]}
-        />
+        <h2 className="section-title about-title">
+          <WordReveal text="Overview" />
+          <WordReveal className="accent-coral period-reveal" text="." />
+        </h2>
 
-        <ScrollFillText
-          className="about-text"
-          text="I'm a developer who turns data and ideas into working products. I work across Python and the modern web stack, and I enjoy the full path from a raw dataset to a model to a clean, scalable interface. I learn fast, communicate clearly, and care about solutions that are efficient and solve real problems. Let's work together to bring your ideas to life."
-        />
+        <p className="about-text">
+          <WordReveal
+            stagger={0.02}
+            text="I'm a developer who turns data and ideas into working products. I work across Python and the modern web stack, and I enjoy the full path from a raw dataset to a model to a clean, scalable interface. I learn fast, communicate clearly, and care about solutions that are efficient and solve real problems. Let's work together to bring your ideas to life."
+          />
+        </p>
 
         <div ref={cardsRef} className="about-cards">
           {roles.map(({ title, Art }, index) => (
-            <Reveal key={title} delay={0.2 + index * 0.08} className="about-card-wrap">
+            <FadeUp key={title} delay={index * 0.1} className="about-card-wrap">
               <article className="about-card">
                 <span className="about-card-icon">
                   <Art />
@@ -211,7 +214,7 @@ export function AboutSection() {
                   </motion.h3>
                 )}
               </article>
-            </Reveal>
+            </FadeUp>
           ))}
         </div>
       </div>

@@ -1,10 +1,17 @@
 /**
- * Smooth-scroll to an element by id using native browser scrolling.
- * Respects `scroll-padding-top` on `html` and `prefers-reduced-motion`.
+ * Smooth-scroll to an element by id using Lenis.
+ * Falls back to native scrolling if Lenis is not available.
  */
 export function scrollToId(id: string, reduced: boolean) {
   const el = document.getElementById(id)
   if (!el) return
 
-  el.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'start' })
+  const lenis = window.__lenis
+  if (lenis) {
+    lenis.scrollTo(`#${id}`, { offset: -80, duration: 1.4 })
+    return
+  }
+
+  const top = el.getBoundingClientRect().top + window.scrollY - 80
+  window.scrollTo({ top, behavior: reduced ? 'auto' : 'smooth' })
 }

@@ -8,6 +8,7 @@ import {
 import { useRef, type CSSProperties } from 'react'
 import type { StackCardData } from '../data/content'
 import { Reveal } from './Reveal'
+import WordReveal from './WordReveal'
 
 type StackedSectionProps = {
   id: string
@@ -160,7 +161,8 @@ export function StackedSection({
           <Reveal>
             <p className="section-kicker">{kicker}</p>
             <h2 className="section-title" id={`${id}-title`}>
-              {title} <span className={accentClass}>{accent}</span>
+              <WordReveal text={title} />
+              <WordReveal className={accentClass} text={accent} />
             </h2>
             <p className="section-lede">{lede}</p>
           </Reveal>

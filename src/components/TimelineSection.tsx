@@ -1,6 +1,7 @@
 import { useRef, type CSSProperties } from 'react'
 import { motion, useInView, useReducedMotion, useScroll, useTransform } from 'framer-motion'
 import type { StackCardData } from '../data/content'
+import FadeUp from './FadeUp'
 
 type TimelineSectionProps = {
   cards: StackCardData[]
@@ -8,9 +9,11 @@ type TimelineSectionProps = {
 
 function TimelineEntry({
   card,
+  index,
   reduced,
 }: {
   card: StackCardData
+  index: number
   reduced: boolean
 }) {
   const entryRef = useRef<HTMLElement>(null)
@@ -43,7 +46,7 @@ function TimelineEntry({
         )}
       </div>
 
-      <div className="timeline-card">
+      <FadeUp className="timeline-card" delay={index * 0.1}>
         <span className="timeline-dot" aria-hidden="true" />
         <p className="timeline-card-kicker">{card.label}</p>
         <h3 className="timeline-card-title">{card.title}</h3>
@@ -56,7 +59,7 @@ function TimelineEntry({
             ))}
           </ul>
         ) : null}
-      </div>
+      </FadeUp>
     </article>
   )
 }
@@ -75,8 +78,8 @@ export function TimelineSection({ cards }: TimelineSectionProps) {
     <section id="journey" className="section timeline-section" aria-label="Experience and education">
       <div className="section-inner timeline-inner">
         <div ref={entriesRef} className="timeline-entries">
-          {cards.map((card) => (
-            <TimelineEntry key={card.title} card={card} reduced={reduced} />
+          {cards.map((card, index) => (
+            <TimelineEntry key={card.title} card={card} index={index} reduced={reduced} />
           ))}
 
           <div

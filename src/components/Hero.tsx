@@ -15,12 +15,17 @@ export function Hero({ reduced: reducedProp }: { reduced?: boolean }) {
     target: sectionRef,
     offset: ['start start', 'end start'],
   })
-  const heroY = useTransform(scrollYProgress, [0, 1], [0, -40])
+  const heroY = useTransform(scrollYProgress, [0, 1], [0, -120])
+  const backgroundY = useTransform(scrollYProgress, [0, 1], [0, -120])
   const heroOpacity = useTransform(scrollYProgress, [0, 0.85], [1, 0])
 
   return (
     <section ref={sectionRef} className="hero-section" id="top" aria-label="Introduction">
-      <div className="grid-overlay" aria-hidden="true" />
+      <motion.div
+        className="grid-overlay"
+        aria-hidden="true"
+        style={reduced ? undefined : { y: backgroundY }}
+      />
 
       <motion.div
         className="hero"

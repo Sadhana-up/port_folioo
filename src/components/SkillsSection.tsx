@@ -1,7 +1,9 @@
 import { useEffect, useRef, useState, type CSSProperties, type MouseEvent } from 'react'
 import { motion, useInView, useReducedMotion } from 'framer-motion'
 import { skillGroups, type SkillGroup } from '../data/content'
-import { ScrambleText, WordReveal } from '../hooks/useTextMotion'
+import { ScrambleText } from '../hooks/useTextMotion'
+import FadeUp from './FadeUp'
+import WordReveal from './WordReveal'
 import { Reveal } from './Reveal'
 
 const groupDescriptions: Record<string, string> = {
@@ -89,7 +91,7 @@ function SkillCategoryCard({
       ref={cardRef}
       className="skills-card"
       onMouseMove={handleMouseMove}
-      style={{ '--card-accent': group.color } as CSSProperties}
+      style={{ '--card-accent': group.color, height: '100%' } as CSSProperties}
     >
       <div className="skills-card-body">
         <h3 className="skills-card-title">
@@ -130,11 +132,10 @@ export function SkillsSection() {
         <p className="section-kicker">
           <ScrambleText text="technical skills" triggerOnView />
         </p>
-        <WordReveal
-          className="section-title"
-          id="skills-title"
-          segments={[{ text: 'Skills &' }, { text: 'expertise', className: 'accent-mint' }]}
-        />
+        <h2 className="section-title" id="skills-title">
+          <WordReveal text="Skills &" />
+          <WordReveal className="accent-mint" text="expertise" />
+        </h2>
         <Reveal delay={0.05}>
           <p className="section-lede">
             The languages, models, and tools I reach for when turning an idea into a working system.
@@ -143,8 +144,10 @@ export function SkillsSection() {
 
         <div className="skills-bento">
           <div className="skills-bento-grid">
-            {skillGroups.map((group) => (
-              <SkillCategoryCard key={group.label} group={group} reduced={reduced} />
+            {skillGroups.map((group, index) => (
+              <FadeUp key={group.label} delay={index * 0.1} style={{ height: '100%' }}>
+                <SkillCategoryCard group={group} reduced={reduced} />
+              </FadeUp>
             ))}
           </div>
         </div>
