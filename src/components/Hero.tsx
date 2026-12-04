@@ -1,6 +1,5 @@
 import { useRef } from 'react'
 import { motion, useReducedMotion, useScroll, useTransform } from 'framer-motion'
-import { ArrowUpRight, DownloadIcon } from './Icons'
 import { scrollToId } from '../hooks/useLenis'
 
 const nameParts = ['Sadhana', 'Uprety']
@@ -89,26 +88,6 @@ export function Hero({ reduced: reducedProp }: { reduced?: boolean }) {
           I build ML products, from AI skincare to private semantic search.
         </motion.p>
 
-        <motion.div
-          className="hero-actions"
-          initial={reduced ? false : { opacity: 0, y: 10 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: reduced ? 0.01 : 0.55, delay: reduced ? 0 : 1.05, ease: [0.22, 1, 0.36, 1] }}
-        >
-          <a className="hero-cta hero-cta--primary" href="#projects">
-            View projects <ArrowUpRight className="hero-cta-icon" />
-          </a>
-          <a
-            className="hero-cta"
-            href="/resume.pdf"
-            download="Sadhana-Uprety-Resume.pdf"
-            title="Placeholder resume — replace /public/resume.pdf"
-          >
-            <DownloadIcon className="hero-cta-icon" />
-            Download resume
-            <span className="sr-only"> (placeholder PDF)</span>
-          </a>
-        </motion.div>
       </motion.div>
 
       <a
